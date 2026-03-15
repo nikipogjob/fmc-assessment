@@ -5,8 +5,10 @@ import { LoginRequest } from '../model/types';
 import { useLoginMutation } from '../api/auth-api';
 import { toast } from 'react-toastify';
 import { Button, Stack, TextField, Typography } from '@mui/material';
+import { useRouter } from 'next/navigation';
 
 export function LoginForm() {
+    const router = useRouter();
     const {
         register,
         handleSubmit,
@@ -24,6 +26,7 @@ export function LoginForm() {
         try {
             await login(data).unwrap();
             toast.success('Successfully logged in');
+            router.replace('/tasks');
         } catch {
             toast.error('Failed to log in');
         }

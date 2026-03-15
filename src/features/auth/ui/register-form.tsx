@@ -5,8 +5,11 @@ import { RegisterRequest } from '../model/types';
 import { useRegisterMutation } from '../api/auth-api';
 import { toast } from 'react-toastify';
 import { Button, Stack, TextField, Typography } from '@mui/material';
+import { useRouter } from 'next/navigation';
 
 export function RegisterForm() {
+    const router = useRouter();
+
     const {
         register,
         handleSubmit,
@@ -26,6 +29,7 @@ export function RegisterForm() {
         try {
             await registerUser(data).unwrap();
             toast.success('Account created successfully');
+            router.replace('/tasks');
         } catch {
             toast.error('Failed to create account');
         }

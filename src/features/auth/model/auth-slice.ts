@@ -28,6 +28,10 @@ export const authSlice = createSlice({
             state.isAuthChecked = true;
         },
 
+        setAccessToken(state, action: PayloadAction<string | null>) {
+            state.accessToken = action.payload;
+        },
+
         markAuthChecked(state) {
             state.isAuthChecked = true;
         },
@@ -43,8 +47,9 @@ export const authSlice = createSlice({
 export const {
     setCredentials,
     setCurrentUser,
+    setAccessToken,
     markAuthChecked,
-    clearAuth
+    clearAuth,
 } = authSlice.actions;
 
 export const authReducer = authSlice.reducer;
