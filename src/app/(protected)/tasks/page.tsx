@@ -1,4 +1,5 @@
 import { LogoutButton } from '@/features/auth/ui/logout-button';
+import { CreateTaskForm } from '@/features/tasks/ui/create-task-form';
 import { TaskList } from '@/features/tasks/ui/tasks-list';
 import { Box, Stack, Typography } from '@mui/material';
 
@@ -20,6 +21,7 @@ export default function TasksPage() {
                     </Typography>
                     <LogoutButton />
                 </Stack>
+                <CreateTaskForm />
                 <TaskList />
             </Stack>
         </Box>

@@ -1,7 +1,8 @@
 'use client';
 
 import { Card, CardContent, Chip, Stack, Typography } from '@mui/material';
-import { priorityColor, priorityLabel, statusColor, statusLabel, Task } from '../model/types';
+import { priorityColor, priorityLabel, statusColor, statusLabel } from '../model/constants';
+import { Task } from '../model/types';
 
 interface TaskCardProps {
     task: Task
