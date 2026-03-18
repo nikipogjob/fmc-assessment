@@ -3,6 +3,7 @@
 import { Card, CardContent, Chip, Stack, Typography } from '@mui/material';
 import { priorityColor, priorityLabel, statusColor, statusLabel } from '../model/constants';
 import { Task } from '../model/types';
+import { TaskActions } from './task-actions';
 
 interface TaskCardProps {
     task: Task
@@ -60,6 +61,10 @@ export function TaskCard({ task }: TaskCardProps) {
                         color="text.secondary">
                         Updated: {new Date(task.updatedAt).toLocaleString()}
                     </Typography>
+
+                    <TaskActions
+                        task={task}
+                    />
                 </Stack>
             </CardContent>
         </Card>
