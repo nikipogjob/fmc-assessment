@@ -1,15 +1,10 @@
 import express from 'express';
 import cors from 'cors';
 import { authRouter } from './routes/auth';
+import { taskRouter } from './routes/tasks';
 
 const app = express();
 const PORT = 5000;
-
-app.use(
-    cors({
-        origin: 'http://localhost:3000',
-    }),
-);
 
 app.use(
     cors({
@@ -27,6 +22,7 @@ app.get('/api/health', (_req, res) => {
 });
 
 app.use('/api/auth', authRouter);
+app.use('/api/tasks', taskRouter);
 
 app.listen(PORT, () => {
     console.log(`API server started on http://localhost:${PORT}`);
