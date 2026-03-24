@@ -7,7 +7,7 @@ import { requireAuth } from '../middleware/require-auth';
 
 const authRouter = Router();
 
-authRouter.post('/resister', async (req, res) => {
+authRouter.post('/register', async (req, res) => {
     const { firstName, lastName, email, password } = req.body as {
         firstName?: string;
         lastName?: string;
@@ -46,7 +46,7 @@ authRouter.post('/resister', async (req, res) => {
 
     db.users.push(newUser);
 
-    const acessToken = signAccessToken(newUser.id);
+    const accessToken = signAccessToken(newUser.id);
 
     return res.status(201).json({
         user: {
@@ -55,7 +55,7 @@ authRouter.post('/resister', async (req, res) => {
             lastName: newUser.lastName,
             email: newUser.email,
         },
-        acessToken,
+        acessToken: accessToken,
     });
 
 });
