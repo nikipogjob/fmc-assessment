@@ -5,7 +5,7 @@ export const taskApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
         getTasks: builder.query<Task[], void>({
             query: () => ({
-                url: '/task',
+                url: '/tasks',
                 method: 'GET'
             }),
             providesTags: (result) =>

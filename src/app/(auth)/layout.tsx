@@ -1,3 +1,5 @@
+'use client';
+
 import { useMeQuery } from '@/features/auth/api/auth-api';
 import { markAuthChecked, setAccessToken } from '@/features/auth/model/auth-slice';
 import { authTokenStorage } from '@/shared/lib/storage/auth-token';

@@ -1,9 +1,11 @@
+'use client';
+
 import { useMeQuery } from '@/features/auth/api/auth-api';
 import { markAuthChecked, setAccessToken } from '@/features/auth/model/auth-slice';
 import { authTokenStorage } from '@/shared/lib/storage/auth-token';
 import { useAppDispatch, useAppSelector } from '@/shared/store/hooks';
 import { Box, CircularProgress } from '@mui/material';
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
 import React, { useEffect } from 'react';
 
 export default function ProtectedLayout({
